@@ -1,0 +1,16 @@
+<header>
+  <h1>{{ appName }}</h1>
+
+  <nav>
+    <a
+      routerLink="/events"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Events
+    </a>
+
+    <a routerLink="/about" routerLinkActive="active">
+      About
+    </a>
+  </nav>
+</header>

@@ -1,0 +1,51 @@
+
+<section class="events-container">
+
+  <h2>Upcoming Events</h2>
+
+  <div class="favorites-counter">
+    ♥ Favorites: {{ favoriteCount() }}
+  </div>
+
+  <!-- Category filter -->
+  <div class="category-filter">
+
+    <h3>Filter by category</h3>
+
+    <div class="filter-buttons">
+
+      @for (category of categories; track category) {
+
+        <button
+          [class.active]="selectedCategory() === category"
+          (click)="selectedCategory.set(category)"
+        >
+          {{ category }}
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+  <!-- Events -->
+  <div class="events-grid">
+
+    @for (event of filteredEvents(); track event.id) {
+
+      <app-event-card
+        [event]="event"
+        [isFavorite]="isFavorite(event.id)"
+        (favoriteToggle)="toggleFavorite($event)"
+      />
+
+    } @empty {
+
+      <p>No events available</p>
+
+    }
+
+  </div>
+
+</section>

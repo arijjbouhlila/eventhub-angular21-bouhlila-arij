@@ -1,0 +1,18 @@
+@if (event) {
+  <section class="event-details">
+    <img [src]="event.imageUrl" [alt]="event.title">
+    
+    <h2>{{ event.title }}</h2>
+
+    <p><strong>Category:</strong> {{ event.category }}</p>
+    <p><strong>Date:</strong> {{ event.date | date:'longDate' }}</p>
+    <p><strong>Place:</strong> {{ event.place }}</p>
+    <p><strong>Price:</strong> {{ event.price | currency:'EUR' }}</p>
+
+    <p>{{ event.description }}</p>
+  </section>
+} @else {
+  <p class="not-found-message">
+    Sorry, this event does not exist.
+  </p>
+}

@@ -1,0 +1,53 @@
+
+<div class="event-card">
+
+  <img
+    [src]="event().imageUrl"
+    [alt]="event().title"
+  >
+
+  <div class="event-info">
+
+    <button class="category-btn">
+      {{ event().category }}
+    </button>
+   
+      
+
+    <h3>{{ event().title | uppercase }}</h3>
+
+    <p>
+      <strong>Date:</strong>
+      {{ event().date | date:'longDate' }}
+    </p>
+
+    <p>
+      <strong>Place:</strong>
+      {{ event().place }}
+    </p>
+
+    <p>
+      <strong>Price:</strong>
+      {{ event().price | currency:'TND':'code' }}
+    </p>
+
+    <p>{{ event().description }}</p>
+
+    @if (isFavorite()) {
+      <button class="favorite-btn active"
+              (click)="toggleFavorite()">
+        ♥ Remove from favorites
+      </button>
+    } @else {
+      <button class="favorite-btn"
+              (click)="toggleFavorite()">
+        ♡ Add to favorites
+      </button>
+    }
+    <a [routerLink]="['/events', event().id]">
+        View details
+</a>
+
+  </div>
+
+</div>

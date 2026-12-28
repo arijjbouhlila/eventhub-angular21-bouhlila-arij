@@ -1,0 +1,160 @@
+:host {
+  display: block;
+  height: 100%;
+
+  --ink: #172033;
+  --muted: #5b6478;
+  --line: #e3e7ef;
+  --primary: #3346d3;
+  --primary-dark: #2534a8;
+  --favorite: #c2255c;
+  --favorite-soft: #fdf0f5;
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.event-card:hover {
+  border-color: #c5cbe0;
+  box-shadow: 0 14px 32px rgba(23, 32, 51, 0.14);
+}
+
+.event-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Flex wrap lets the two actions share one row */
+.event-info {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px 10px;
+  padding: 18px;
+}
+
+.event-info h3,
+.event-info p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.event-info h3 {
+  margin-bottom: 4px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.event-info p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.event-info strong {
+  display: inline-block;
+  min-width: 52px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Price (third paragraph) */
+.event-info p:nth-of-type(3) {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Description, limited to 3 lines */
+.event-info p:last-of-type {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Category badge over the image */
+.category-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font: 600 0.78rem/1 inherit;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.favorite-btn,
+.event-info a {
+  flex: 1 1 130px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.favorite-btn {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.favorite-btn:hover,
+.favorite-btn.active {
+  background: var(--favorite-soft);
+  border-color: var(--favorite);
+  color: var(--favorite);
+}
+
+.event-info a {
+  background: var(--primary);
+  color: #fff;
+}
+
+.event-info a:hover {
+  background: var(--primary-dark);
+}
+
+.favorite-btn:focus-visible,
+.event-info a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .favorite-btn,
+  .event-info a {
+    transition: none;
+  }
+}
