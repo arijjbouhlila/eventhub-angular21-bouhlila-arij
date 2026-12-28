@@ -1,59 +1,106 @@
-# EventhubArij
+# EventHub — Event Catalog
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+## 1. Project Description
 
-## Development server
+EventHub is a web application developed with Angular 21 that allows users to discover and explore university events.
 
-To start a local development server, run:
+Users can browse events, filter them by category, view event details and manage their favorite events.
+
+## 2. Technologies Used
+
+- Angular 21
+- TypeScript
+- HTML5
+- CSS3
+- Angular Signals
+- Angular Router
+
+## 3. Main Features
+
+- Display a catalog of events.
+- Filter events by category.
+- Add and remove favorite events.
+- Display the number of favorite events.
+- View detailed information about each event.
+- Navigate between pages using Angular Router.
+- Display a 404 page for unknown routes.
+- Lazy-load the About page.
+- Responsive interface for desktop and mobile.
+
+## 4. Project Structure
+
+```text
+src/
+└── app/
+    ├── components/
+    │   ├── header/
+    │   ├── event-list/
+    │   ├── event-card/
+    │   ├── event-details/
+    │   ├── about/
+    │   └── not-found/
+    ├── data/
+    │   └── events.ts
+    ├── models/
+    │   └── event.model.ts
+    ├── app.routes.ts
+    ├── app.config.ts
+    └── app.ts
+```
+
+## 5. Installation and Execution
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project:
+
+```bash
+cd EventhubArij
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the application:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open your browser at:
 
-## Code scaffolding
+`http://localhost:4200`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 6. Application Routes
 
-```bash
-ng generate component component-name
-```
+| Route | Description |
+|---|---|
+| `/events` | Events catalog |
+| `/events/:id` | Event details |
+| `/about` | About page |
+| `/**` | Not Found page |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 7. Application Screenshots
 
-```bash
-ng generate --help
-```
+### Events Catalog
 
-## Building
+![EventHub Events Catalog](screenshots/events.png)
 
-To build the project run:
+### Event Details
 
-```bash
-ng build
-```
+![Event Details](screenshots/event-details.png)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### About Page
 
-## Running unit tests
+![About Page](screenshots/about.png)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Mobile Responsive Design
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+![EventHub Mobile View](screenshots/mobile.png)
